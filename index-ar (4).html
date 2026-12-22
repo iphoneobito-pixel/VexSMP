@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-published="1"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DANGEROUS SMP | Minecraft Server</title>
+<meta name="description" content="DANGEROUS SMP, a Minecraft 1.21.11 survival server. Join at dangersmp.mchost.co">
+<link rel="icon" href="data:image/svg+xml,&lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'&gt;&lt;path fill='%23a3ff12' d='M0 0h8v8H0z'/&gt;&lt;path d='M1 2h2v2H1zM5 2h2v2H5zM3 4h2v1h1v3H5V7H3v1H2V5h1z'/&gt;&lt;/svg&gt;">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&amp;family=Cairo:wght@400;700;900&amp;family=Manrope:wght@400;600;800&amp;display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07100b;--panel:#0e1c13;--line:#23402c;--lime:#a3ff12;--text:#eef7ec;--mute:#9bb3a0;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font:400 16px/1.65 Manrope,Cairo,system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:"Chakra Petch",Cairo,system-ui,sans-serif;line-height:1.1}
+h2{font-size:clamp(2rem,5vw,3.2rem);margin-bottom:8px}
+p.sub{color:var(--mute);max-width:60ch}
+header{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding:14px 5vw;background:#07100be8;border-bottom:1px solid var(--line)}
+.logo{font:700 1.25rem "Chakra Petch",Cairo,sans-serif;color:var(--text);text-decoration:none}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{color:var(--mute);text-decoration:none;font-weight:600;padding:8px 14px;border-bottom:3px solid transparent;transition:.2s}
+nav a:hover,nav a.on{color:var(--lime);border-color:var(--lime)}
+.page{display:none;min-height:80vh;padding:64px 5vw;max-width:1200px;margin:auto}
+.page.on{display:block;animation:in .45s ease}
+@keyframes in{from{opacity:0;transform:translateY(14px)}}
+#home{max-width:none;position:relative;min-height:calc(100vh - 70px);padding:0;text-align:center;overflow:hidden}
+#home.on{display:grid;place-items:center}
+canvas{position:absolute;inset:0;width:100%;height:100%}
+.hero{position:relative;padding:40px 20px 190px}
+h1{font-size:clamp(3rem,12vw,8.5rem);color:var(--lime);text-shadow:4px 4px 0 #3f6b0a,8px 8px 0 #000}
+.hero p{font-size:1.15rem;max-width:52ch;margin:26px auto}
+.row{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+.btn{font:700 1rem "Chakra Petch",Cairo,sans-serif;padding:14px 28px;border:0;cursor:pointer;background:var(--lime);color:#0a1600;box-shadow:inset 0 -5px 0 #0004;text-decoration:none;transition:transform .15s,filter .15s}
+.btn:hover{transform:translateY(-3px);filter:brightness(1.1)}
+.btn:active{transform:translateY(1px)}
+.btn.alt{background:var(--panel);color:var(--text);border:2px solid var(--line)}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.status{margin-top:36px;background:var(--panel);border:2px solid var(--line);display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.status div{padding:28px}
+.status span{display:block;color:var(--mute)}
+.status strong{font:700 1.6rem "Chakra Petch",Cairo,sans-serif;overflow-wrap:anywhere}
+.dot{display:inline-block;width:14px;height:14px;background:#d9a520;margin-right:10px}
+.up .dot{background:var(--lime);animation:pulse 1.4s infinite}
+.down .dot{background:#ff5252}
+@keyframes pulse{50%{opacity:.35}}
+.bar{height:14px;background:#000;margin:0 0 24px;border:2px solid var(--line);border-top:0}
+.bar i{display:block;height:100%;width:0;background:var(--lime);transition:width 1s}
+.ranks{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px;margin-top:40px;align-items:end}
+.rank{--c:#4ade80;background:var(--panel);border:2px solid var(--line);border-top:8px solid var(--c);padding:28px;transition:.25s}
+.rank:hover{border-color:var(--c);transform:translateY(-6px)}
+.rank h3{font-size:2rem;color:var(--c)}
+.rank ul{list-style:"■  " inside;margin:18px 0 24px}
+.rank li::marker{color:var(--c);font-size:.7em}
+.rank .btn{width:100%;background:var(--c)}
+.rank:nth-child(2){--c:#38d9ff;padding-block:40px}
+.rank:nth-child(3){--c:#ffc83d;padding-block:52px}
+.rules{columns:2 320px;column-gap:22px;margin-top:36px}
+details{break-inside:avoid;background:var(--panel);border:2px solid var(--line);margin-bottom:16px}
+summary{cursor:pointer;padding:18px 22px;font:700 1.2rem "Chakra Petch",Cairo,sans-serif}
+details[open] summary{color:var(--lime);border-bottom:2px solid var(--line)}
+details ul{padding:16px 22px 18px 40px;color:var(--mute)}
+dialog{margin:auto;width:min(440px,92vw);background:var(--panel);color:var(--text);border:2px solid var(--lime);padding:28px}
+dialog::backdrop{background:#000c}
+dialog p,dialog ol{margin:14px 0 22px}
+dialog ol{padding-left:22px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,150px);background:var(--lime);color:#0a1600;font-weight:800;padding:12px 22px;transition:.3s;visibility:hidden;z-index:9;max-width:92vw}
+#toast.show{transform:translate(-50%,0);visibility:visible}
+[contenteditable=true]{outline:2px dashed var(--lime);outline-offset:4px}
+#editbar{position:sticky;bottom:0;z-index:6;display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:center;padding:12px;background:var(--panel);border-top:2px solid var(--lime)}
+#editbar[hidden]{display:none}
+#editbtn[hidden]{display:none}
+#editbtn{padding:8px 16px}
+.block{margin:18px 0}
+img.block{display:block;max-width:100%}
+button.block{margin-right:12px}
+.box{background:var(--panel);border:2px solid var(--line);padding:22px}
+.picked{outline:3px solid #fff!important}
+#editbar .btn{padding:8px 12px;font-size:.85rem}
+#editbar{max-height:40vh;overflow:auto}
+body.deleting main,body.deleting @media(min-width:800px){main [style*="--"]{translate:var(--x,0) var(--y,0);position:relative;z-index:2}}
+body.moving main :is(.block,.rank,details,.btn,h1,h2,p,.status){cursor:move;touch-action:none;user-select:none;transition:none}
+footer{cursor:crosshair}
+body.deleting :is(.block,.rank,details,li,main .btn,main h1,main h2,main p,footer):hover{outline:3px solid #ff5252!important}
+footer{border-top:1px solid var(--line);text-align:center;color:var(--mute);padding:28px 5vw;font-size:.9rem}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+[dir=rtl] details ul,[dir=rtl] dialog ol{padding-left:22px;padding-right:40px}
+</style>
+</head>
+<body data-ip="dangersmp.mchost.co" data-discord="">
+<header>
+  <a class="logo" href="#home">Combat Server<br></a>
+  <nav><a href="#home" class="">الهوم</a><a href="#server" class="">السيرفر</a><a href="#store" class="">الستور</a><a href="#rules" class="">الرولز</a><a href="#tab1797965076936" class="">تقديم الأدمن</a></nav>
+  <button class="btn" id="editbtn" type="button">✏️ Edit</button>
+</header>
+
+<main>
+<section class="page" id="home">
+  <canvas id="land" aria-hidden="true"></canvas>
+  <div class="hero">
+    <h1>التكت</h1>
+    <p data-e="">أهلاً بك أيها الناجي. جهّز عتادك، وابنِ قاعدتك، واعثر على حلفائك، واحمِ ظهرك.</p>
+    <div class="row">
+      <button class="btn" id="play">افتح تكت</button>
+      <button class="btn alt copy">ندعمك دائماً ❤️</button>
+    </div>
+  </div>
+</section>
+
+<section class="page" id="server">
+  <h2>ستيتس السيرفر</h2>
+  <p class="sub" data-e="">تتحدث تلقائياً كل 60 ثانية.</p>
+  <div class="status" aria-live="polite">
+    <div id="state" class=""><span>الستيتس</span><strong><i class="dot"></i><b id="stateText">جارٍ الفحص…</b></strong></div>
+    <div><span>البلايرز الأونلاين</span><strong id="players" dir="ltr">–</strong></div>
+    <div><span>الفيرجن</span><strong id="ver">1.21.11</strong></div>
+    <div><span>آي بي السيرفر</span><strong id="ipText" dir="ltr">dangersmp.mchost.co</strong></div>
+  </div>
+  <div class="bar"><i id="fill"></i></div>
+  <div class="row" style="justify-content:flex-start">
+    <button class="btn copy">كوبي الآي بي</button>
+    <button class="btn alt" id="refresh">ريفرش</button>
+  </div>
+</section>
+
+<section class="page" id="store">
+  <h2>ستور الرانكات</h2>
+  <p class="sub" data-e="">اختر رانك عشان تدعم السيرفر.</p>
+  <div class="ranks">
+    <article class="rank" data-url=""><h3 data-e="">VIP</h3><strong data-e="">اسأل الإدارة عن السعر</strong><ul data-e=""><li>تاق VIP في الشات</li><li>2 هوم زيادة</li><li>الدخول حتى لو كان السيرفر ممتلئاً</li></ul><button class="btn">شراء رانك VIP</button></article>
+    <article class="rank" data-url=""><h3 data-e="">ELITE</h3><strong data-e="">اسأل الإدارة عن السعر</strong><ul data-e=""><li>جميع مزايا VIP</li><li>5 هوم زيادة</li><li>بارتكلز للزينة</li></ul><button class="btn">شراء رانك ELITE</button></article>
+    <article class="rank" data-url=""><h3 data-e="">LEGEND</h3><strong data-e="">اسأل الإدارة عن السعر</strong><ul data-e=""><li>جميع مزايا ELITE</li><li>10 هوم زيادة</li><li>اسم ذهبي ورسالة جوين</li></ul><button class="btn">شراء رانك LEGEND</button></article>
+  </div>
+</section>
+
+<section class="page" id="rules">
+  <h2>رولز السيرفر</h2>
+  <p class="sub" data-e="">دخولك السيرفر يعني موافقتك على هذي الرولز. يحق للإدارة ميوت أو كيك أو بان المخالفين.</p>
+  <div class="rules">
+    <details><summary><span data-e="">الاحترام</span></summary><ul data-e=""><li>يمنع التحرش وخطاب الكراهية والتهديد.</li><li>يمنع السبام والإعلانات في الشات.</li><li>يمنع نشر المعلومات الشخصية لأي شخص.</li></ul></details>
+    <details><summary><span data-e="">اللعب النظيف</span></summary><ul data-e=""><li>يمنع الهاكات والـ X-ray والماكرو.</li><li>يمنع استغلال القلتشات أو تكرار الأغراض، بلّغ عنها.</li><li>يمنع استخدام حسابات ثانية (ألت) للتهرب من العقوبة.</li></ul></details>
+    <details><summary><span data-e="">السرفايفل والـ PvP</span></summary><ul data-e=""><li>يمنع بناء أجهزة تسوي لاق.</li><li>يمنع سباون كيل أو حبس البلايرز الجدد في السباون.</li><li>يمنع قريفنق السباون أو المباني العامة.</li></ul></details>
+    <details><summary><span data-e="">الأدمن والتريد</span></summary><ul data-e=""><li>التزم بتعليمات الإدارة، واعترض بهدوء إن لم توافق.</li><li>يمنع انتحال شخصية الإدارة.</li><li>يمنع بيع الأغراض أو الحسابات بمال حقيقي.</li></ul></details>
+  </div>
+</section>
+<section class="page" id="tab1797965076936" data-custom="1"><h2>تقديم أدمن</h2><button class="btn block" data-link="">قدّم الحين</button></section></main>
+
+<footer>© 2026 DANGEROUS SMP. ليس منتجاً رسمياً من ماينكرافت، وغير معتمد من Mojang أو Microsoft ولا مرتبط بهما.</footer>
+
+<dialog id="modal">
+  <h3 id="mTitle"></h3>
+  <div id="mBody"></div>
+  <form method="dialog" class="row"><button class="btn alt">إغلاق</button></form>
+</dialog>
+<div id="editbar" dir="ltr" hidden="">
+  <button class="btn alt" data-do="newtab">+ New tab</button><button class="btn alt" data-do="rename">Rename tab</button><button class="btn alt" data-do="deltab">Delete tab</button><button class="btn alt" data-do="heading">+ Heading</button><button class="btn alt" data-do="text">+ Text</button><button class="btn alt" data-do="button">+ Button</button><button class="btn alt" data-do="copybtn">+ Copy button</button><button class="btn alt" data-do="box">+ Box</button><label class="btn alt">+ Photo<input type="file" id="photo" accept="image/*" hidden=""></label><label class="btn alt">Background<input type="file" id="bgphoto" accept="image/*" hidden=""></label><button class="btn alt" data-do="pixel">Pixel background</button><button class="btn alt" data-do="move">Move</button><button class="btn alt" data-do="resetpos">Reset positions</button><button class="btn alt" data-do="up">Move up</button><button class="btn alt" data-do="copyit">Duplicate</button><button class="btn alt" data-do="del">Delete item</button><button class="btn alt" data-do="undo">Undo delete</button><button class="btn alt" data-do="settings">IP and links</button><button class="btn" data-do="save">Download site</button>
+</div>
+<div id="toast" role="status" class=""></div>
+
+<script>
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+let IP = document.body.dataset.ip, DISCORD = document.body.dataset.discord;
+let editing = false, picked = null, timer;
+
+function route(){
+  if(location.hash === "#edit"){ location.replace("#home"); setEdit(true); }
+  let page = document.getElementById(location.hash.slice(1));
+  if(!page?.classList.contains("page")) page = $("#home");
+  $$(".page").forEach(p => p.classList.toggle("on", p === page));
+  $$("nav a").forEach(a => a.classList.toggle("on", a.hash === "#" + page.id));
+  pick(null); scrollTo(0,0);
+  if(page.id === "home" && !$("#land").style.display) draw();
+}
+function toast(msg){
+  const t = $("#toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(timer); timer = setTimeout(() => t.classList.remove("show"), 2500);
+}
+async function copy(text){
+  let ok = false;
+  try { await navigator.clipboard.writeText(text); ok = true; }
+  catch {
+    const t = document.createElement("textarea"); t.value = text; t.style.position = "fixed"; t.style.opacity = "0";
+    document.body.append(t); t.select();
+    try { ok = document.execCommand("copy"); } catch {}
+    t.remove();
+  }
+  if(ok) return toast("تم الكوبي: " + text);
+  modal("انسخ هذا", '<input id="copybox" dir="ltr" readonly style="width:100%;padding:10px;margin:14px 0">');
+  $("#copybox").value = text; $("#copybox").select();
+}
+function modal(title, html){ $("#mTitle").textContent = title; $("#mBody").innerHTML = html; $("#modal").showModal(); }
+function open_(link){
+  if(link.startsWith("#")) location.hash = link;
+  else if(/^https?:\/\//.test(link)) window.open(link, "_blank", "noopener");
+}
+
+// ---------- Editing ----------
+const TEXT = ".logo, main h1, main h2, main h3, main p, .status span, #ver, .rank strong, .rank ul, summary span, details ul, footer";
+function setEdit(on){
+  editing = on;
+  $$(TEXT).forEach(el => on ? el.contentEditable = "true" : el.removeAttribute("contenteditable"));
+  $("#editbar").hidden = !on;
+  $("#editbtn").textContent = on ? "Done" : "✏️ Edit";
+  if(!on){ delMode(false); moveMode(false); }
+}
+function pick(el){
+  picked?.classList.remove("picked");
+  picked = el; el?.classList.add("picked");
+}
+
+addEventListener("click", e => {
+  const b = e.target.closest("main .btn");
+  if(editing){
+    if(e.target.closest("#editbar, #editbtn, nav")) return;
+    if(e.target.closest(".logo")) e.preventDefault();
+    pick(e.target.closest(".block, .rank, details"));
+    if(!b || b.id === "refresh") return;
+    e.preventDefault();
+    if(b.closest(".rank")) return toast("Edit the rank name to change this button.");
+    const text = prompt("Button text:", b.textContent); if(text) b.textContent = text;
+    if(b.matches(".copy")){
+      const value = prompt("Text this button copies:", b.dataset.copy || IP);
+      if(value !== null) b.dataset.copy = value.trim();
+    } else if(b.matches(".block")){
+      const link = prompt("Button link (https://… or #home, #store):", b.dataset.link || "");
+      if(link !== null) b.dataset.link = link.trim();
+    }
+    return;
+  }
+  if(!b) return;
+  if(b.matches(".copy")) return copy(b.dataset.copy || IP);
+  if(b.id === "play") return modal("طريقة الدخول", `<ol><li>افتح ماينكرافت جافا إصدار ${$("#ver").textContent}.</li><li>اختر Multiplayer ثم Add Server.</li><li>اكتب <b dir="ltr">${IP}</b> وادخل.</li></ol>`);
+  if(b.id === "refresh") return status().then(() => toast("تم فحص الحالة"));
+  const card = b.closest(".rank");
+  if(card){
+    if(card.dataset.url) return open_(card.dataset.url);
+    return modal("الحصول على " + card.querySelector("h3").textContent, `<p>الدفع الإلكتروني غير متاح حالياً. ${DISCORD
+      ? `<a class="btn" href="${DISCORD}" target="_blank" rel="noopener">اطلب عبر ديسكورد</a>`
+      : "تواصل مع أحد الإداريين لطلب هذا الرانك."}</p>`);
+  }
+  if(b.dataset.link) open_(b.dataset.link);
+});
+
+addEventListener("input", e => {
+  const card = e.target.closest?.(".rank");
+  if(card) card.querySelector("button").textContent = "شراء رانك " + card.querySelector("h3").textContent.trim();
+});
+addEventListener("paste", e => {
+  if(!e.target.closest?.("[contenteditable]")) return;
+  e.preventDefault(); document.execCommand("insertText", false, e.clipboardData.getData("text/plain"));
+});
+
+// ---------- Tabs and blocks ----------
+const current = () => $(".page.on");
+function add(html){
+  const home = current().id === "home";
+  const box = home ? $(".hero") : current();
+  box.insertAdjacentHTML("beforeend", html);
+  setEdit(true); pick(box.lastElementChild);
+  picked.scrollIntoView({block:"center"});
+}
+function readPhoto(file, done){
+  const img = new Image();
+  img.onload = () => {
+    const c = document.createElement("canvas"), k = Math.min(1, 1200 / img.width);
+    c.width = img.width * k; c.height = img.height * k;
+    c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+    URL.revokeObjectURL(img.src); done(c.toDataURL("image/jpeg", .8));
+  };
+  img.onerror = () => toast("That file isn't a readable photo.");
+  img.src = URL.createObjectURL(file);
+}
+const DEL = "main .block, main .rank, main details, main li, main .btn, main h1, main h2, main p, footer";
+let deleting = false; const removed = [];
+function delMode(on){
+  deleting = on; pick(null);
+  document.body.classList.toggle("deleting", on);
+  $('[data-do="del"]').textContent = on ? "Stop deleting" : "Delete item";
+}
+addEventListener("click", e => {
+  if(!deleting || e.target.closest("#editbar, #editbtn, nav")) return;
+  e.preventDefault(); e.stopPropagation();
+  const el = e.target.closest(DEL);
+  if(!el || el.closest(".status")) return toast("That part can't be removed.");
+  const label = el.textContent.trim().slice(0, 40) || "this item";
+  if(!confirm(`Remove "${label}"?`)) return;
+  removed.push([el, el.parentNode, el.nextSibling]); el.remove();
+}, true);
+
+const MOVE = "main .block, main .rank, main details, main .btn, main h1, main h2, main p, main .status";
+let moving = false;
+function moveMode(on){
+  moving = on; if(on) delMode(false);
+  document.body.classList.toggle("moving", on);
+  $('[data-do="move"]').textContent = on ? "Stop moving" : "Move";
+}
+addEventListener("click", e => {
+  if(moving && !e.target.closest("#editbar, #editbtn, nav")){ e.preventDefault(); e.stopPropagation(); }
+}, true);
+addEventListener("pointerdown", e => {
+  const el = moving && e.target.closest(MOVE); if(!el) return;
+  e.preventDefault();
+  const x = parseFloat(el.style.getPropertyValue("--x")) || 0, y = parseFloat(el.style.getPropertyValue("--y")) || 0;
+  const move = m => { el.style.setProperty("--x", x + m.clientX - e.clientX + "px"); el.style.setProperty("--y", y + m.clientY - e.clientY + "px"); };
+  const drop = u => {
+    removeEventListener("pointermove", move); removeEventListener("pointerup", drop); removeEventListener("pointercancel", drop);
+    const tab = document.elementFromPoint(u.clientX, u.clientY)?.closest("nav a");
+    if(!tab) return;
+    el.style.removeProperty("--x"); el.style.removeProperty("--y");
+    if(!el.matches(".block")) return toast("Only blocks you added can move to another tab.");
+    const page = $(tab.getAttribute("href"));
+    (page.id === "home" ? page.querySelector(".hero") : page).append(el);
+    location.hash = page.id;
+  };
+  addEventListener("pointermove", move); addEventListener("pointerup", drop); addEventListener("pointercancel", drop);
+});
+
+const actions = {
+  move(){ moveMode(!moving); if(moving) toast("Drag anything. Drop a block on a tab name to send it there."); },
+  resetpos(){ $$("main *").forEach(el => { el.style.removeProperty("--x"); el.style.removeProperty("--y"); }); },
+  undo(){
+    const last = removed.pop(); if(!last) return toast("Nothing to undo.");
+    const [el, parent, next] = last;
+    parent.insertBefore(el, next?.parentNode === parent ? next : null);
+  },
+  newtab(){
+    const name = prompt("New tab name:"); if(!name?.trim()) return;
+    const id = "tab" + Date.now();
+    const a = document.createElement("a"); a.href = "#" + id; a.textContent = name.trim(); $("nav").append(a);
+    const page = document.createElement("section"); page.className = "page"; page.id = id; page.dataset.custom = "1";
+    const h = document.createElement("h2"); h.textContent = name.trim(); page.append(h);
+    $("main").append(page); location.hash = id; setTimeout(() => setEdit(true));
+  },
+  rename(){
+    const a = $("nav a.on"), name = prompt("Tab name:", a.textContent);
+    if(name?.trim()) a.textContent = name.trim();
+  },
+  deltab(){
+    const page = current();
+    if(!page.dataset.custom) return toast("Only tabs you created can be deleted.");
+    if(!confirm("Delete this tab and everything in it?")) return;
+    $("nav a.on").remove(); page.remove(); location.hash = "home";
+  },
+  heading(){ add('<h2 class="block">عنوان جديد</h2>'); },
+  text(){ add('<p class="block">اكتب النص هنا.</p>'); },
+  copybtn(){ add('<button class="btn block copy">Copy IP</button>'); },
+  button(){ add('<button class="btn block">زر جديد</button>'); },
+  box(){
+    if(current().id === "rules") { $(".rules").insertAdjacentHTML("beforeend", '<details open><summary><span>قسم جديد</span></summary><ul><li>قانون جديد</li></ul></details>'); return setEdit(true); }
+    add('<div class="block box"><h3>عنوان الصندوق</h3><p>نص الصندوق.</p></div>');
+  },
+  up(){ if(picked?.previousElementSibling?.matches(".block, .rank, details")) picked.previousElementSibling.before(picked); else toast("Pick something that can move up."); },
+  copyit(){ if(picked) picked.after(picked.cloneNode(true)), picked.nextElementSibling.classList.remove("picked"); else toast("Click a block, box or rank first."); },
+  del(){ moveMode(false); delMode(!deleting); if(deleting) toast("Click what you want to remove."); },
+  settings(){
+    const ip = prompt("Server IP:", IP); if(ip === null) return;
+    const discord = prompt("Discord invite link (can be empty):", DISCORD); if(discord === null) return;
+    $$(".rank").forEach(r => {
+      const url = prompt("Payment link for " + r.querySelector("h3").textContent + " (can be empty):", r.dataset.url);
+      if(url !== null) r.dataset.url = url.trim();
+    });
+    IP = ip.trim() || IP; DISCORD = discord.trim();
+    $("#ipText").textContent = IP; const hc = $(".hero .copy"); if(hc?.textContent.startsWith("كوبي الآي بي")) hc.textContent = "كوبي الآي بي: " + IP; status();
+  },
+  pixel(){ $("#home").style.background = ""; $("#land").style.display = ""; location.hash = "home"; draw(); },
+  save
+};
+$("#editbar").onclick = e => { const a = e.target.dataset.do; if(a) actions[a](); };
+$("#editbtn").onclick = () => setEdit(!editing);
+$("#photo").onchange = e => {
+  if(e.target.files[0]) readPhoto(e.target.files[0], url => add(`<img class="block" src="${url}" alt="">`));
+  e.target.value = "";
+};
+$("#bgphoto").onchange = e => {
+  if(e.target.files[0]) readPhoto(e.target.files[0], url => {
+    $("#home").style.background = `linear-gradient(#07100bb0,#07100bb0), url(${url}) center/cover`;
+    $("#land").style.display = "none"; location.hash = "home";
+  });
+  e.target.value = "";
+};
+
+function save(){
+  moveMode(false);
+  delMode(false);
+  const doc = document.documentElement.cloneNode(true), q = s => doc.querySelector(s);
+  doc.querySelectorAll("[contenteditable]").forEach(el => el.removeAttribute("contenteditable"));
+  doc.querySelectorAll(".picked, .on, .show").forEach(el => el.classList.remove("picked","on","show"));
+  q("body").dataset.ip = IP; q("body").dataset.discord = DISCORD;
+  q("#editbar").hidden = true; q("#editbtn").textContent = "✏️ Edit";
+  q("#state").className = ""; q("#stateText").textContent = "جارٍ الفحص…"; q("#players").textContent = "–";
+  q("#fill").removeAttribute("style"); q("#mBody").innerHTML = ""; q("#modal").removeAttribute("open");
+  q("#land").removeAttribute("width"); q("#land").removeAttribute("height");
+  doc.dataset.published = "1";
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(new Blob(["<!DOCTYPE html>\n" + doc.outerHTML], {type:"text/html"}));
+  link.download = "index.html"; link.click();
+  toast("Downloaded. Upload this file to your host.");
+}
+
+async function getJSON(url){
+  const res = await fetch(url, {signal: AbortSignal.timeout(8000)});
+  if(!res.ok) throw new Error(res.status);
+  return res.json();
+}
+
+async function status(){
+  let data = null;
+  for(const url of ["https://api.mcstatus.io/v2/status/java/", "https://api.mcsrvstat.us/3/"]){
+    try { data = await getJSON(url + IP); break; } catch {}
+  }
+  const up = data?.online === true;
+  const now = data?.players?.online ?? 0, max = data?.players?.max ?? 0;
+  $("#state").className = data ? (up ? "up" : "down") : "";
+  $("#stateText").textContent = data ? (up ? "أونلاين" : "أوفلاين") : "تعذّر جلب الحالة";
+  $("#players").textContent = up ? `${now} / ${max}` : "–";
+  $("#fill").style.width = up && max ? Math.min(100, now / max * 100) + "%" : "0";
+}
+// Blocky night landscape
+function draw(){
+  const c = $("#land"), w = c.width = c.clientWidth, h = c.height = c.clientHeight;
+  if(!w) return;
+  const g = c.getContext("2d"), s = 24;
+  const box = (x,y,color,a=s,b=s) => { g.fillStyle = color; g.fillRect(x,y,a,b); };
+  for(let i=0;i<90;i++) box((i*137)%w, (i*71)%(h*.6), "#cfe8c955", 3, 3);
+  box(w*.82, h*.1, "#e9ffc4", 56, 56);
+  for(let x=0,i=0;x<w;x+=s,i++){
+    const far = Math.round((Math.sin(i/6)*3 + Math.sin(i/2.3) + 9))*s;
+    box(x, h-far, "#0c2114", s, far);
+    const top = h - Math.round(Math.sin(i/4+2)*1.5 + 4)*s;
+    box(x, top, "#4f8f16"); box(x, top, "#8fdc1f", s, 6);
+    for(let y=top+s;y<h;y+=s) box(x, y, (i*7+y)%5 ? "#2b2116" : "#3a2d1d");
+  }
+}
+
+addEventListener("hashchange", route);
+addEventListener("resize", draw);
+if(document.documentElement.dataset.published && location.protocol.startsWith("http")) $("#editbtn").hidden = true;
+route(); status(); setInterval(status, 60000);
+</script>
+
+
+</body></html>
